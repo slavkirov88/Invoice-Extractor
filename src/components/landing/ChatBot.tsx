@@ -82,13 +82,13 @@ export function ChatBot() {
             animate={{ scale: 1 }}
             exit={{ scale: 0 }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-violet-600 text-white shadow-2xl shadow-violet-600/30 hover:bg-violet-700 transition-colors"
+            className="fixed bottom-6 right-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-ti-teal text-white shadow-2xl shadow-ti-teal/30 hover:bg-ti-teal-deep transition-colors"
           >
             <MessageCircle className="h-6 w-6" />
             {/* Notification dot */}
             <span className="absolute -top-1 -right-1 flex h-4 w-4">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-violet-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-4 w-4 bg-violet-500 items-center justify-center text-[10px] font-bold">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ti-clay opacity-75" />
+              <span className="relative inline-flex rounded-full h-4 w-4 bg-ti-clay items-center justify-center text-[10px] font-bold">
                 1
               </span>
             </span>
@@ -107,14 +107,14 @@ export function ChatBot() {
             className="fixed bottom-0 right-0 sm:bottom-6 sm:right-6 z-50 w-full sm:w-[380px] sm:max-w-[calc(100vw-2rem)] rounded-t-2xl sm:rounded-2xl border border-border bg-card shadow-2xl overflow-hidden"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-4 py-3 bg-violet-600">
+            <div className="flex items-center justify-between px-4 py-3 bg-ti-teal">
               <div className="flex items-center gap-2">
                 <Bot className="h-5 w-5 text-white" />
                 <div>
                   <div className="text-sm font-semibold text-white">
                     AI Асистент
                   </div>
-                  <div className="text-xs text-violet-200">Онлайн</div>
+                  <div className="text-xs text-ti-paper/80">Онлайн</div>
                 </div>
               </div>
               <button
@@ -137,7 +137,7 @@ export function ChatBot() {
                   <div
                     className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${
                       message.role === "user"
-                        ? "bg-violet-600"
+                        ? "bg-ti-teal"
                         : "bg-muted"
                     }`}
                   >
@@ -150,7 +150,7 @@ export function ChatBot() {
                   <div
                     className={`rounded-xl px-3 py-2 text-sm max-w-[75%] ${
                       message.role === "user"
-                        ? "bg-violet-600 text-white"
+                        ? "bg-ti-teal text-white"
                         : "bg-muted"
                     }`}
                   >
@@ -186,13 +186,13 @@ export function ChatBot() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Задайте въпрос..."
-                  className="flex-1 rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-violet-500 transition-colors"
+                  className="flex-1 rounded-lg border border-border bg-background px-3 py-2 text-sm outline-none focus:border-ti-teal transition-colors"
                   disabled={isLoading}
                 />
                 <button
                   type="submit"
                   disabled={!input.trim() || isLoading}
-                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-violet-600 text-white hover:bg-violet-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="flex h-9 w-9 items-center justify-center rounded-lg bg-ti-teal text-white hover:bg-ti-teal-deep transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Send className="h-4 w-4" />
                 </button>

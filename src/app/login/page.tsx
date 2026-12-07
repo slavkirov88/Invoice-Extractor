@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -109,13 +110,34 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <Card className="w-full max-w-md">
+    <div className="ti-warm grid min-h-screen lg:grid-cols-[0.9fr_1.1fr]">
+      <aside className="relative hidden flex-col justify-between overflow-hidden bg-ti-teal-deep p-12 text-ti-paper lg:flex">
+        <div aria-hidden className="absolute -bottom-32 -left-24 h-96 w-96 rounded-full bg-ti-clay/25 blur-3xl" />
+        <Link href="/" className="relative flex items-center gap-2.5" aria-label="TravelInvoices">
+          <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-ti-paper">
+            <Receipt className="h-5 w-5 text-ti-teal" />
+          </span>
+          <span className="font-display text-xl font-semibold tracking-tight">TravelInvoices</span>
+        </Link>
+        <div className="relative max-w-md">
+          <p className="font-display text-4xl font-semibold leading-[1.12] tracking-[-0.02em]">
+            Протоколите за марж се пишат <span className="text-ti-sun">сами</span>.
+          </p>
+          <p className="mt-5 text-lg leading-relaxed text-ti-paper/80">
+            Качвате PDF фактура, а ние извличаме данните и сметките по маржовия
+            метод. Вие само проверявате и изтегляте.
+          </p>
+        </div>
+        <p className="relative text-sm text-ti-paper/70">14 дни безплатно · 30 дни гаранция за парите</p>
+      </aside>
+
+      <main className="flex items-center justify-center px-5 py-12">
+      <Card className="w-full max-w-md border-ti-line shadow-[0_24px_48px_-24px_oklch(0.4_0.05_60/0.3)]">
         <CardHeader className="text-center">
-          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10">
-            <Receipt className="h-6 w-6 text-primary" />
-          </div>
-          <CardTitle className="text-2xl">TravelInvoices</CardTitle>
+          <Link href="/" className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-ti-teal lg:hidden" aria-label="TravelInvoices">
+            <Receipt className="h-6 w-6 text-ti-paper" />
+          </Link>
+          <CardTitle className="font-display text-2xl">TravelInvoices</CardTitle>
           <CardDescription>{t.auth.title}</CardDescription>
         </CardHeader>
         <CardContent>
@@ -123,7 +145,7 @@ export default function LoginPage() {
             <TabsList className="grid w-full grid-cols-2 mb-6">
               <TabsTrigger
                 value="login"
-                className={justRegistered ? "animate-glow-pulse ring-2 ring-emerald-500/60 bg-emerald-500/10 text-emerald-400" : ""}
+                className={justRegistered ? "animate-glow-pulse ring-2 ring-emerald-500/60 bg-emerald-500/10 text-ti-sage" : ""}
               >
                 {t.auth.loginTab}
               </TabsTrigger>
@@ -165,7 +187,7 @@ export default function LoginPage() {
                   />
                 </div>
                 {error && <p className="text-sm text-destructive">{error}</p>}
-                {message && <p className="text-sm text-emerald-500">{message}</p>}
+                {message && <p className="text-sm text-ti-sage">{message}</p>}
                 <Button type="submit" className="w-full" disabled={loading}>
                   {loading ? t.common.loading : t.auth.loginButton}
                 </Button>
@@ -187,13 +209,13 @@ export default function LoginPage() {
                       animate={{ scale: 1 }}
                       transition={{ type: "spring", stiffness: 200, damping: 12, delay: 0.1 }}
                     >
-                      <CheckCircle2 className="h-16 w-16 text-emerald-500" />
+                      <CheckCircle2 className="h-16 w-16 text-ti-sage" />
                     </motion.div>
                     <motion.p
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.3 }}
-                      className="text-lg font-medium text-emerald-500 text-center"
+                      className="text-lg font-medium text-ti-sage text-center"
                     >
                       {message}
                     </motion.p>
@@ -247,6 +269,7 @@ export default function LoginPage() {
           </Tabs>
         </CardContent>
       </Card>
+      </main>
     </div>
   );
 }
