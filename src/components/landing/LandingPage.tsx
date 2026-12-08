@@ -7,7 +7,6 @@ import {
   Receipt,
   ArrowRight,
   Check,
-  ChevronDown,
   Menu,
   X,
   Lock,
@@ -19,7 +18,6 @@ import {
   Play,
 } from "lucide-react";
 import { ScrollReveal } from "./ScrollReveal";
-import { AnimatedCounter } from "./AnimatedCounter";
 import { ChatBot } from "./ChatBot";
 
 /* ───────────── общи малки части ───────────── */
@@ -37,14 +35,6 @@ const btnPrimary =
 
 const btnGhost =
   "inline-flex items-center justify-center gap-2 rounded-xl border border-ti-ink/25 px-6 py-3.5 text-base font-medium text-ti-ink transition-colors hover:border-ti-ink/60 hover:bg-ti-paper-2";
-
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-ti-clay">
-      {children}
-    </p>
-  );
-}
 
 function Logo({ light = false }: { light?: boolean }) {
   return (
@@ -77,10 +67,10 @@ function Navbar() {
   }, []);
 
   const navLinks = [
-    { label: "Функции", href: "#features" },
     { label: "Как работи", href: "#how-it-works" },
-    { label: "Цени", href: "#pricing" },
     { label: "Въпроси", href: "#faq" },
+    { label: "Цени", href: "#pricing" },
+    { label: "Функции", href: "#features" },
   ];
 
   return (
@@ -341,23 +331,14 @@ function HeroSection() {
     <section className="relative overflow-hidden pb-20 pt-28 sm:pt-36 lg:pb-28">
       <div className={`${wrap} grid items-center gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10`}>
         <div className="min-w-0">
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="mb-6 text-sm font-semibold uppercase tracking-[0.14em] text-ti-clay"
-          >
-            За туристически агенции и техните счетоводители
-          </motion.p>
-
+          {/* Заглавието е самият механизъм (както при StayDesk): какво правите и какво получавате. */}
           <motion.h1
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="text-[2.5rem] font-semibold leading-[1.08] tracking-[-0.02em] text-ti-ink sm:text-5xl lg:text-[3.5rem]"
           >
-            Протоколите за марж се пишат{" "}
-            <span className="ti-mark">сами</span>
+            Качвате PDF фактурата и <span className="ti-mark">протоколът за марж е готов.</span>
           </motion.h1>
 
           <motion.p
@@ -366,18 +347,33 @@ function HeroSection() {
             transition={{ duration: 0.6, delay: 0.25 }}
             className="mt-6 max-w-xl text-lg leading-relaxed text-ti-soft"
           >
-            Качвате PDF фактура, а ние извличаме данните и генерираме протокол по{" "}
-            <span className="font-medium text-ti-ink">ЗДДС маржов метод</span> за
-            секунди. Без преписване, без калкулатор, без нощен Excel.
+            Софтуерът чете номера, датата и сумата. Вие избирате дали фактурата е приход
+            (Раздел А) или разход (Раздел Б), а Раздел В с маржа, данъчната основа и ДДС се
+            смята сам. Изтегляте протокола в Excel или PDF.
+          </motion.p>
+
+          <motion.p
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.4 }}
+            className="mt-5 flex max-w-xl items-start gap-3 text-base font-medium leading-snug text-ti-ink"
+          >
+            <span
+              aria-hidden
+              className="mt-px grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ti-sage/20 text-ti-sage"
+            >
+              <Check className="h-3.5 w-3.5" />
+            </span>
+            Работи в браузъра. Без инсталация, а счетоводителят получава познат Excel или PDF.
           </motion.p>
 
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
             className="mt-9 flex flex-col gap-3 sm:flex-row"
           >
-            <Link href="#pricing" className={btnPrimary}>
+            <Link href="#start" className={btnPrimary}>
               Започни 14-дневен безплатен тест
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Link>
@@ -387,28 +383,14 @@ function HeroSection() {
             </a>
           </motion.div>
 
-          <motion.ul
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.7 }}
-            className="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm text-ti-soft"
-          >
-            {["14 дни безплатно", "30 дни гаранция за парите", "От 20 €/месец след теста"].map((t) => (
-              <li key={t} className="flex items-center gap-1.5">
-                <Check className="h-4 w-4 text-ti-sage" aria-hidden />
-                {t}
-              </li>
-            ))}
-          </motion.ul>
-
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            transition={{ delay: 0.9 }}
-            className="mt-6 flex items-center gap-2 text-sm font-medium text-ti-ink"
+            transition={{ delay: 0.7 }}
+            className="mt-4 max-w-xl text-sm leading-relaxed text-ti-soft"
           >
-            <BadgeCheck className="h-5 w-5 text-ti-clay" aria-hidden />
-            Изчисленията са проверени от практикуващи счетоводители
+            Тестът е с пълен достъп. Картата се въвежда при регистрация, но не се таксува през
+            първите 14 дни, а отказът е с един клик.
           </motion.p>
         </div>
 
@@ -418,227 +400,60 @@ function HeroSection() {
   );
 }
 
-/* ───────────── числа ───────────── */
+/* ───────────── как работи + видео ───────────── */
 
-function StatsBar() {
-  const stats = [
-    { node: <AnimatedCounter end={20} suffix="+" />, label: "часа спестени месечно" },
-    { node: <AnimatedCounter end={99} suffix="%" />, label: "точност на AI извличане" },
-    { node: <AnimatedCounter end={30} suffix=" сек" />, label: "от PDF до протокол" },
-    { node: <>ЗДДС</>, label: "съобразен с маржов метод" },
-  ];
-  return (
-    <section className="border-y border-ti-line bg-ti-paper-2/60">
-      <dl className={`${wrap} grid grid-cols-2 divide-ti-line py-10 md:grid-cols-4 md:divide-x`}>
-        {stats.map((s, i) => (
-          <div key={i} className="px-4 py-3 text-center md:py-0">
-            <dt className="font-display text-4xl font-semibold tracking-tight text-ti-teal tnum sm:text-5xl">
-              {s.node}
-            </dt>
-            <dd className="mt-1.5 text-sm text-ti-soft">{s.label}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  );
-}
-
-/* ───────────── проблем ───────────── */
-
-function ProblemSection() {
-  const problems = [
-    {
-      title: "15–30 часа на месец",
-      desc: "толкова губите за ръчно въвеждане на фактури и съставяне на протоколи.",
-    },
-    {
-      title: "Чести грешки",
-      desc: "ръчното изчисление на маржа и ДДС води до грешки и ревизии от НАП.",
-    },
-    {
-      title: "Хаос от документи",
-      desc: "фактури по имейли, Excel таблици, хартиени документи, разпилени навсякъде и трудно за проследяване.",
-    },
-  ];
-
-  return (
-    <section className="py-20 sm:py-28">
-      <div className={`${wrap} grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20`}>
-        <ScrollReveal>
-          <Eyebrow>Познато ли ви е?</Eyebrow>
-          <h2 className="text-3xl font-semibold leading-[1.12] tracking-[-0.015em] text-ti-ink sm:text-4xl lg:text-[2.75rem]">
-            Краят на месеца не трябва да е <span className="ti-mark">кошмар</span>
-          </h2>
-          <p className="mt-5 max-w-md text-lg leading-relaxed text-ti-soft">
-            Туристическите агенции и техните счетоводители все още управляват
-            фактурите ръчно. Резултатът: загубено време, грешки и стрес при
-            данъчни проверки.
-          </p>
-        </ScrollReveal>
-
-        <ol className="divide-y divide-ti-line border-y border-ti-line">
-          {problems.map((p, i) => (
-            <ScrollReveal key={p.title} delay={i * 0.08}>
-              <li className="grid grid-cols-[3rem_1fr] gap-4 py-7 sm:grid-cols-[4rem_1fr]">
-                <span className="font-display text-3xl font-semibold text-ti-clay tnum sm:text-4xl">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <h3 className="text-xl font-semibold text-ti-ink sm:text-2xl">{p.title}</h3>
-                  <p className="mt-1.5 text-base leading-relaxed text-ti-soft">{p.desc}</p>
-                </div>
-              </li>
-            </ScrollReveal>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-/* ───────────── функции ───────────── */
-
-function FeaturesSection() {
-  const features = [
-    {
-      title: "AI извличане на данни",
-      desc: "Специализираният ни софтуер автоматично разчита PDF фактурите ви: номер, дата, сума. Без ръчно въвеждане.",
-    },
-    {
-      title: "Автоматични ДДС изчисления",
-      desc: "Маржът, данъчната основа и ДДС се изчисляват автоматично по ЗДДС маржов метод. Раздел В е готов.",
-    },
-    {
-      title: "Експорт в Excel и PDF",
-      desc: "Изтеглете протоколите си в Excel или PDF с едно кликване. Готови за предаване на счетоводител или НАП.",
-    },
-    {
-      title: "Имейл интеграция",
-      desc: "Свържете Gmail, Abv.bg, Outlook и др., а системата автоматично открива фактури в прикачените файлове и ги организира по контрагент и месец. Край на ръчното изтегляне.",
-    },
-    {
-      title: "Drag & Drop качване",
-      desc: "Просто плъзнете PDF файла в браузъра. Без сложни настройки, без инсталации.",
-    },
-    {
-      title: "Сигурност на данните",
-      desc: "Данните ви са криптирани и съхранявани в ЕС. GDPR съвместимост. Всеки потребител вижда само своите данни.",
-    },
-    {
-      title: "Бързодействие",
-      desc: "От качване на PDF до готов протокол за под 30 секунди. Обработете стотици фактури за минути.",
-    },
-  ];
-
-  return (
-    <section id="features" className="bg-ti-paper-2/60 py-20 sm:py-28">
-      <div className={`${wrap} grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20`}>
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <ScrollReveal>
-            <Eyebrow>Функции</Eyebrow>
-            <h2 className="text-3xl font-semibold leading-[1.12] tracking-[-0.015em] text-ti-ink sm:text-4xl">
-              Софтуер за фактури и протоколи за туроператори
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-ti-soft">
-              Единственият инструмент, който комбинира AI извличане от PDF
-              фактури с автоматично генериране на протоколи по ЗДДС маржов метод.
-            </p>
-          </ScrollReveal>
-        </div>
-
-        <dl className="grid gap-x-10 gap-y-9 sm:grid-cols-2">
-          {features.map((f, i) => (
-            <ScrollReveal key={f.title} delay={(i % 2) * 0.08} className={i === features.length - 1 ? "sm:col-span-2" : ""}>
-              <div className="border-t-2 border-ti-ink/80 pt-4">
-                <dt className="font-display text-xl font-semibold text-ti-ink">{f.title}</dt>
-                <dd className="mt-2 text-[15px] leading-relaxed text-ti-soft">{f.desc}</dd>
-              </div>
-            </ScrollReveal>
-          ))}
-        </dl>
-      </div>
-    </section>
-  );
-}
-
-/* ───────────── как работи ───────────── */
+const howItWorks: [string, string][] = [
+  ["Качвате PDF фактурата", "Плъзнете файла в браузъра. Без инсталация и без настройки."],
+  [
+    "Софтуерът извлича данните",
+    "Номер на документа, дата и стойност. Преглеждате и коригирате всичко преди записване.",
+  ],
+  [
+    "Избирате протокол и вид",
+    "Приходната фактура отива в Раздел А, разходната в Раздел Б, комисионната в отделен протокол.",
+  ],
+  [
+    "Раздел В се смята сам",
+    "Марж, данъчна основа и ДДС по маржовия метод (чл. 136–141 ЗДДС). Без калкулатор.",
+  ],
+  ["Изтегляте протокола", "В Excel или PDF, по стандартната бланка, готов за счетоводителя."],
+  [
+    "Фактурите идват и от имейла",
+    "Свържете Gmail, Abv.bg или Outlook и системата намира фактурите в прикачените файлове и ги подрежда по контрагент и месец.",
+  ],
+];
 
 function HowItWorksSection() {
-  const steps = [
-    {
-      title: "Качете PDF фактура",
-      desc: "Drag & drop или изберете файл. Поддържаме всякакви PDF фактури от български и чуждестранни доставчици.",
-    },
-    {
-      title: "AI извлича данните",
-      desc: "Нашият софтуер автоматично разпознава номера на документа, датата и стойността от фактурата.",
-    },
-    {
-      title: "Изберете протокол и тип",
-      desc: "Посочете в кой протокол да влезе фактурата и дали е приходна (Раздел А), разходна (Раздел Б) или комисионна.",
-    },
-    {
-      title: "Изтеглете протокола",
-      desc: "Раздел В с маржа и ДДС се калкулира автоматично. Експортирайте в Excel или PDF.",
-    },
-  ];
-
   return (
     <section id="how-it-works" className="py-20 sm:py-28">
-      <div className={wrap}>
-        <ScrollReveal>
-          <div className="max-w-2xl">
-            <Eyebrow>Как работи</Eyebrow>
-            <h2 className="text-3xl font-semibold leading-[1.12] tracking-[-0.015em] text-ti-ink sm:text-4xl lg:text-[2.75rem]">
-              От PDF фактура до протокол за марж за 30 секунди
+      <div className={`${wrap} grid items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16`}>
+        <div>
+          <ScrollReveal>
+            <h2 className="text-3xl font-semibold leading-[1.12] tracking-[-0.015em] text-ti-ink sm:text-4xl">
+              Как работи
             </h2>
-            <p className="mt-5 text-lg text-ti-soft">Четири прости стъпки заменят часове ръчна работа.</p>
-          </div>
-        </ScrollReveal>
-
-        <ol className="mt-14 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((s, i) => (
-            <ScrollReveal key={s.title} delay={i * 0.08}>
-              <li className="relative">
-                <span
-                  aria-hidden
-                  className="font-display text-[5rem] font-semibold leading-none text-ti-clay-soft"
-                >
-                  {i + 1}
-                </span>
-                <div className="-mt-6 border-t border-ti-ink/80 pt-4">
-                  <h3 className="font-display text-xl font-semibold text-ti-ink">{s.title}</h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-ti-soft">{s.desc}</p>
-                </div>
-              </li>
-            </ScrollReveal>
-          ))}
-        </ol>
-      </div>
-    </section>
-  );
-}
-
-/* ───────────── видео ───────────── */
-
-function VideoSection() {
-  return (
-    <section id="demo" className="bg-ti-teal-deep py-20 text-ti-paper sm:py-28">
-      <div className={wrap}>
-        <ScrollReveal>
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="text-3xl font-semibold leading-[1.12] tracking-[-0.015em] sm:text-4xl">
-              Вижте как работи на практика
-            </h2>
-            <p className="mt-4 text-lg text-ti-paper/80">
-              4-минутно демо, което показва целия процес, от качване на фактура до готов протокол.
+            <p className="mt-4 max-w-[50ch] text-lg leading-relaxed text-ti-soft">
+              От PDF фактурата до готовия протокол. Нищо не инсталирате и нищо не преписвате.
             </p>
-          </div>
-        </ScrollReveal>
+          </ScrollReveal>
+          <ol className="mt-8 space-y-5">
+            {howItWorks.map(([t, d], i) => (
+              <ScrollReveal key={t} delay={(i % 3) * 0.05}>
+                <li className="flex gap-3.5">
+                  <Check className="mt-[5px] h-4 w-4 shrink-0 text-ti-sage" aria-hidden />
+                  <div>
+                    <p className="font-semibold leading-snug text-ti-ink">{t}</p>
+                    <p className="mt-0.5 text-[15px] leading-relaxed text-ti-soft">{d}</p>
+                  </div>
+                </li>
+              </ScrollReveal>
+            ))}
+          </ol>
+        </div>
 
         <ScrollReveal>
-          <div className="mx-auto mt-12 max-w-4xl">
-            <div className="relative aspect-video overflow-hidden rounded-xl border-[6px] border-ti-paper bg-ti-ink shadow-[0_30px_60px_-20px_rgb(0_0_0/0.55)]">
+          <div id="demo" className="scroll-mt-24">
+            <div className="relative aspect-video overflow-hidden rounded-xl border-[6px] border-ti-ink bg-ti-ink shadow-[0_30px_60px_-24px_rgb(0_0_0/0.45)]">
               <iframe
                 src="https://www.youtube.com/embed/SVuwiuhDivg?rel=0&modestbranding=1"
                 title="TravelInvoices: демо"
@@ -647,14 +462,15 @@ function VideoSection() {
                 className="absolute inset-0 h-full w-full"
               />
             </div>
-            <p className="mt-6 text-center">
+            <p className="mt-4 text-[15px] leading-relaxed text-ti-soft">
+              4-минутно демо от качването на фактурата до готовия протокол.{" "}
               <a
                 href="https://app.supademo.com/demo/cmnppo0cf8er9aburzg3x5vo2"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[15px] text-ti-paper/85 underline decoration-ti-paper/40 underline-offset-[6px] transition-colors hover:text-ti-paper hover:decoration-ti-paper"
+                className="font-medium text-ti-ink underline decoration-ti-ink/30 underline-offset-[5px] transition-colors hover:decoration-ti-ink"
               >
-                Или разгледайте интерактивното демо стъпка по стъпка →
+                Или го разгледайте стъпка по стъпка →
               </a>
             </p>
           </div>
@@ -664,47 +480,165 @@ function VideoSection() {
   );
 }
 
-/* ───────────── преди / след ───────────── */
+/* ───────────── за кого е ───────────── */
 
-function BeforeAfterSection() {
-  const rows = [
-    ["Ръчно въвеждане от всяка фактура", "AI извлича данните автоматично"],
-    ["Изчисления с калкулатор в Excel", "ДДС и марж, изчислени мигновено"],
-    ["15–30 часа месечно за протоколи", "Под 1 час месечно за всичко"],
-    ["Грешки при маржовия метод", "99% точност без човешки грешки"],
-    ["Стрес при данъчни проверки", "Винаги готови за НАП проверка"],
-    ["Фактури по имейли: търсите ги с часове", "Фактурите от имейли са синхронизирани автоматично"],
-  ];
+const problems = [
+  "Преписвате номер, дата и сума от всяка фактура в Excel.",
+  "Фактурите са пръснати по имейли, папки и хартия.",
+  "Всеки месец смятате маржа и ДДС с калкулатор и се надявате да няма грешка.",
+  "Агенцията праща фактурите късно, а счетоводителят чака преди срока.",
+  "Не е ясно кои фактури вече са в протокола и кои още не.",
+  "Поправката на една фактура значи преправяне на целия протокол.",
+];
 
+function ForWhomSection() {
   return (
-    <section className="py-20 sm:py-28">
-      <div className={wrap}>
+    <section className="bg-ti-teal-deep text-ti-paper">
+      <div className={`${wrap} py-20 sm:py-28`}>
         <ScrollReveal>
-          <h2 className="mx-auto max-w-2xl text-center text-3xl font-semibold tracking-[-0.015em] text-ti-ink sm:text-4xl">
-            Преди и след TravelInvoices
+          <h2 className="max-w-[30ch] text-3xl font-semibold leading-[1.12] tracking-[-0.015em] sm:text-4xl">
+            За агенции и счетоводители, които още правят протоколите на ръка
           </h2>
+          <p className="mt-5 max-w-[62ch] text-lg leading-relaxed text-ti-paper/80">
+            TravelInvoices е за туристически агенции и туроператори, които работят по маржовия
+            метод, и за счетоводителите, които ги обслужват. Агенцията качва фактурите, а
+            счетоводителят получава готов протокол. Един клиент е за план Старт, много агенции за
+            план Бизнес.
+          </p>
         </ScrollReveal>
 
-        <ScrollReveal delay={0.08}>
-          <div className="mx-auto mt-12 max-w-4xl overflow-hidden rounded-xl border border-ti-line bg-card">
-            <div className="grid grid-cols-2 border-b border-ti-line text-sm font-semibold">
-              <p className="bg-ti-paper-2 px-4 py-3.5 text-ti-soft sm:px-6">Без TravelInvoices</p>
-              <p className="bg-ti-teal px-4 py-3.5 text-ti-paper sm:px-6">С TravelInvoices</p>
-            </div>
-            {rows.map(([before, after], i) => (
-              <div key={i} className="grid grid-cols-2 border-b border-ti-line last:border-b-0">
-                <p className="flex gap-2.5 px-4 py-4 text-[15px] text-ti-soft sm:px-6">
-                  <X className="mt-1 h-4 w-4 shrink-0 text-ti-clay" aria-hidden />
-                  {before}
-                </p>
-                <p className="flex gap-2.5 border-l border-ti-line px-4 py-4 text-[15px] font-medium text-ti-ink sm:px-6">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-ti-sage" aria-hidden />
-                  {after}
-                </p>
-              </div>
-            ))}
-          </div>
+        <div className="mt-12 grid items-start gap-12 md:grid-cols-[1fr_1.25fr] md:gap-16">
+          <ScrollReveal>
+            <p className="font-display text-[3.2rem] font-semibold leading-none tracking-[-0.03em] tnum md:text-[4.4rem]">
+              23:40
+            </p>
+            <p className="mt-6 max-w-[30ch] font-display text-[1.35rem] font-medium leading-snug md:text-[1.6rem]">
+              Последен ден от месеца. Седем фактури от хотели и превозвачи, един Excel и
+              калкулатор. На осмата грешите и започвате отначало.
+            </p>
+            <p className="mt-5 max-w-[42ch] leading-relaxed text-ti-paper/80">
+              Не защото не си разбирате от работата. А защото формулата е проста, а фактурите са
+              много.
+            </p>
+          </ScrollReveal>
+
+          <ScrollReveal delay={0.08}>
+            <h3 className="text-[17px] font-semibold">Познато ли ви е?</h3>
+            <ul className="mt-4 divide-y divide-ti-paper/15 border-y border-ti-paper/15">
+              {problems.map((p) => (
+                <li key={p} className="flex items-start gap-3 py-3.5 leading-relaxed text-ti-paper/85">
+                  <X className="mt-[5px] h-4 w-4 shrink-0 text-ti-clay-soft" aria-hidden />
+                  {p}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 font-semibold">
+              TravelInvoices поема преписването и смятането, а вие само проверявате.
+            </p>
+          </ScrollReveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────────── ползи и възражения ───────────── */
+
+const gains: [string, string][] = [
+  [
+    "Без преписване",
+    "Номерът, датата и сумата се извличат от PDF файла. Вие само проверявате.",
+  ],
+  [
+    "Без грешки в калкулатора",
+    "Марж, данъчна основа и ДДС в Раздел В се смятат по една и съща формула във всеки протокол.",
+  ],
+  [
+    "Фактурите на едно място",
+    "Качени ръчно или намерени в имейла, наредени по контрагент и месец.",
+  ],
+  [
+    "Готово за счетоводителя",
+    "Excel или PDF по стандартната бланка. Агенцията качва, счетоводителят получава протокол.",
+  ],
+];
+
+const objections: [string, string][] = [
+  [
+    "Имаме си Excel и работи.",
+    "Excel остава: протоколът се изтегля в Excel по стандартната бланка. Само че не го пишете на ръка.",
+  ],
+  [
+    "Верни ли са изчисленията?",
+    "Следваме маржовия метод по чл. 136–141 ЗДДС и поддържаме протоколи „в ЕС“ (20%), „извън ЕС“ (0%) и смесени. Всяко извлечено число преглеждате и коригирате преди записване.",
+  ],
+  [
+    "Ще разчете ли нашите фактури?",
+    "Работи с PDF фактури от български и чуждестранни доставчици, и на чужди езици: хотели, превозвачи и др. Ако нещо е прочетено грешно, го поправяте преди записване.",
+  ],
+  [
+    "Нямам време да уча нова програма.",
+    "Плъзгате PDF, избирате протокол и вид. Без инсталация и без настройки. Демото е 4 минути.",
+  ],
+  [
+    "Сигурни ли са данните ни?",
+    "Криптирани са и се съхраняват в дата центрове в ЕС. Спазваме GDPR, а всеки потребител вижда само своите данни.",
+  ],
+  [
+    "А ако не ни хареса?",
+    "14 дни тест с пълен достъп, без дългосрочен договор. Отказвате се с един клик, а след първото плащане имате 30 дни гаранция.",
+  ],
+];
+
+function GainsSection() {
+  return (
+    <section id="faq" className="scroll-mt-20 px-5 py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl rounded-[32px] border border-ti-line bg-card px-6 py-12 md:px-14 md:py-16">
+        <ScrollReveal>
+          <h2 className="max-w-[22ch] text-3xl font-semibold leading-[1.12] tracking-[-0.015em] text-ti-ink sm:text-4xl">
+            Протоколи, които са готови, преди да ви потрябват
+          </h2>
+          <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-ti-soft">
+            Времето за преписване и калкулатор е време, което не е за клиентите ви. TravelInvoices
+            дава на всяка фактура място в протокола още при качването.
+          </p>
         </ScrollReveal>
+
+        <dl className="mt-10 grid gap-x-12 gap-y-2 sm:grid-cols-2">
+          {gains.map(([t, d]) => (
+            <div key={t} className="flex gap-4 border-t border-ti-line py-6">
+              <span
+                aria-hidden
+                className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ti-sage/25 text-ti-teal-deep"
+              >
+                <Check className="h-5 w-5" />
+              </span>
+              <div>
+                <dt className="text-[18px] font-semibold leading-snug text-ti-ink">{t}</dt>
+                <dd className="mt-2 leading-relaxed text-ti-soft">{d}</dd>
+              </div>
+            </div>
+          ))}
+        </dl>
+
+        <p className="mt-6 max-w-[64ch] rounded-2xl bg-ti-sun/25 px-5 py-4 leading-relaxed text-ti-ink">
+          Не обещаваме спестени часове, които не можем да докажем. Но при цена от 20 € на месец е
+          достатъчно да ви спести един час в месеца, за да се изплати.
+        </p>
+
+        <h3 className="mt-14 font-display text-[1.25rem] font-medium tracking-[-0.02em] text-ti-ink md:text-[1.45rem]">
+          Въпросите, които агенциите и счетоводителите ни задават най-често
+        </h3>
+        <div className="mt-6 grid gap-x-10 gap-y-8 rounded-[24px] bg-ti-paper-2 px-6 py-8 md:grid-cols-2 md:px-10 md:py-10">
+          {objections.map(([q, a]) => (
+            <div key={q}>
+              <p className="font-display text-[1.2rem] font-semibold italic leading-snug text-ti-clay">
+                „{q}“
+              </p>
+              <p className="mt-2 text-[15.5px] leading-relaxed text-ti-ink">{a}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -755,13 +689,12 @@ function PricingSection() {
       <div className={wrap}>
         <ScrollReveal>
           <div className="mx-auto max-w-2xl text-center">
-            <Eyebrow>Цени</Eyebrow>
             <h2 className="text-3xl font-semibold leading-[1.12] tracking-[-0.015em] text-ti-ink sm:text-4xl lg:text-[2.75rem]">
-              Спести 10+ часа всеки месец
+              Колко струва
             </h2>
             <p className="mt-5 text-lg leading-relaxed text-ti-soft">
-              За по-малко от чаша кафе на ден: нулева ръчна работа по ДДС протоколите. 14 дни
-              безплатно, без плащане. И ако след 30 дни не те впечатли, връщаме парите без въпроси.
+              Два плана, според броя фактури и протоколи. Първите 14 дни са безплатни, а настройка
+              няма. Ако след първото плащане решите, че не е за вас, връщаме парите без въпроси.
             </p>
           </div>
         </ScrollReveal>
@@ -870,111 +803,113 @@ function PricingSection() {
   );
 }
 
-/* ───────────── въпроси ───────────── */
+/* ───────────── старт: какво включва тестът ───────────── */
 
-const faqs = [
-  {
-    q: "Какво включва безплатният тестов период?",
-    a: "Получавате пълен достъп до всички функции за 14 дни. Въвеждате картата си при регистрация, но не ви таксуваме през първите 14 дни. Ако решите да не продължавате, откажете се с 1 клик от настройките на акаунта. Ако не направите нищо, абонаментът продължава автоматично.",
-  },
-  {
-    q: "Как се извличат данните от фактурите?",
-    a: "Качвате PDF файл и нашият специализиран софтуер автоматично разпознава номера на документа, датата на издаване и общата стойност. Можете да прегледате и коригирате данните преди записване.",
-  },
-  {
-    q: "Поддържате ли маржовия метод по ЗДДС?",
-    a: "Да! TravelInvoices е създаден специално за туристически агенции и счетоводителите, които ги обслужват, работещи по маржовия метод (чл. 136–141 ЗДДС). Автоматично генерирани протоколи с Раздел А (получени суми), Раздел Б (платени суми) и Раздел В (ДДС калкулации).",
-  },
-  {
-    q: "Подходящо ли е за счетоводители, обслужващи туристически агенции?",
-    a: "Абсолютно, TravelInvoices е създаден както за агенциите, така и за техните счетоводители. Ако обслужвате няколко агенции, Бизнес планът ви дава неограничени фактури и протоколи. Агенцията качва PDF-ите, вие получавате готов протокол в Excel, без преписване и без грешки.",
-  },
-  {
-    q: "Сигурни ли са данните ми?",
-    a: "Абсолютно. Данните се съхраняват криптирано в ЕС дата центрове (Supabase/PostgreSQL). Всеки потребител има достъп само до собствените си данни чрез Row Level Security. Спазваме GDPR.",
-  },
-  {
-    q: "Мога ли да се откажа по всяко време?",
-    a: "Да. Няма дългосрочни договори. От настройките на акаунта натискате \"Управлявай абонамент\" и се отказвате с 1 клик. Данните ви остават достъпни до края на платения период.",
-  },
-  {
-    q: "В какви формати мога да експортирам?",
-    a: "Поддържаме експорт в Excel (.xlsx) и PDF. Форматът следва стандартната бланка за протокол по ЗДДС маржов метод.",
-  },
-  {
-    q: "Работи ли с фактури на чужди езици?",
-    a: "Да, системата ни поддържа множество езици. Можете да качвате фактури от международни доставчици: хотели, транспортни компании и т.н.",
-  },
-  {
-    q: "Какви видове протоколи поддържате?",
-    a: "Поддържаме три вида протоколи: 'в ЕС' (ДДС 20%), 'извън ЕС' (ДДС 0%) и 'Смесен' (за услуги едновременно в и извън ЕС, с ДДС ставка за всяка фактура поотделно). Всички са съобразени с маржовия метод по чл. 136–141 ЗДДС.",
-  },
+const trialIncludes = [
+  "пълен достъп до всички функции",
+  "извличане на данни от PDF фактури",
+  "протоколи „в ЕС“, „извън ЕС“ и смесени",
+  "експорт в Excel и PDF",
+  "имейл интеграция за фактурите",
+  "отказ с един клик от настройките",
 ];
 
-function FAQSection() {
+function StartSection() {
   return (
-    <section id="faq" className="py-20 sm:py-28">
-      <div className="mx-auto w-full max-w-3xl px-5 sm:px-8">
-        <ScrollReveal>
-          <div className="mb-12 text-center">
-            <Eyebrow>Въпроси</Eyebrow>
-            <h2 className="text-3xl font-semibold tracking-[-0.015em] text-ti-ink sm:text-4xl">
-              Често задавани въпроси
+    <section id="start" className="scroll-mt-20 bg-ti-teal-deep text-ti-paper">
+      <div className={`${wrap} py-20 sm:py-28`}>
+        <div className="grid items-start gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+          <ScrollReveal>
+            <h2 className="max-w-[20ch] text-3xl font-semibold leading-[1.1] tracking-[-0.02em] sm:text-4xl lg:text-[2.5rem]">
+              Опитайте с вашите фактури. 14 дни безплатно
             </h2>
-          </div>
-        </ScrollReveal>
+            <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-ti-paper/80">
+              Качете реални фактури и вижте как изглежда протоколът, преди да платите нещо.
+            </p>
+            <ul className="mt-8 divide-y divide-ti-paper/15 border-y border-ti-paper/15">
+              {trialIncludes.map((x) => (
+                <li key={x} className="flex items-center gap-3 py-2.5">
+                  <Check className="h-4 w-4 shrink-0 text-ti-sun" aria-hidden />
+                  {x}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 max-w-[48ch] text-[15px] leading-relaxed text-ti-paper/75">
+              Картата се въвежда при регистрация, но не се таксува през първите 14 дни. Ако не
+              направите нищо, абонаментът продължава автоматично от 20 € на месец.
+            </p>
+          </ScrollReveal>
 
-        <div className="divide-y divide-ti-line border-y border-ti-line">
-          {faqs.map((f) => (
-            <details key={f.q} className="group">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left font-display text-lg font-medium text-ti-ink transition-colors hover:text-ti-teal [&::-webkit-details-marker]:hidden">
-                {f.q}
-                <ChevronDown
-                  className="h-5 w-5 shrink-0 text-ti-clay transition-transform duration-300 group-open:rotate-180"
-                  aria-hidden
-                />
-              </summary>
-              <p className="pb-6 pr-10 text-base leading-relaxed text-ti-soft">{f.a}</p>
-            </details>
-          ))}
+          <ScrollReveal delay={0.1}>
+            <div className="ti-paper-card rounded-2xl p-7 text-ti-ink sm:p-9">
+              <p className="font-display text-2xl font-semibold leading-tight">
+                Гаранция „Без въпроси“
+              </p>
+              <p className="mt-3 leading-relaxed text-ti-soft">
+                Ако след първото плащане решите, че TravelInvoices не е за вас, връщаме парите
+                без въпроси. Имате 30 дни.
+              </p>
+              <Link href="/login" className={`${btnPrimary} mt-7 w-full`}>
+                Започни 14-дневен безплатен тест
+                <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+              </Link>
+              <p className="mt-4 text-center text-sm text-ti-soft">
+                Без дългосрочен договор &middot; Откажете се по всяко време
+              </p>
+            </div>
+          </ScrollReveal>
         </div>
       </div>
     </section>
   );
 }
 
-/* ───────────── финален призив ───────────── */
+/* ───────────── какво има вътре (подробности накрая) ───────────── */
 
-function CTASection() {
+const protocolTypes: [string, string, string][] = [
+  ["В ЕС", "ДДС 20%", "За услуги, предоставени в Европейския съюз."],
+  ["Извън ЕС", "ДДС 0%", "За услуги, предоставени извън Европейския съюз."],
+  ["Смесен", "ставка за всяка фактура", "За услуги и в, и извън ЕС в един протокол."],
+];
+
+function InsideSection() {
   return (
-    <section className="px-5 pb-20 sm:px-8 sm:pb-28">
-      <ScrollReveal>
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-ti-teal-deep px-6 py-16 text-center text-ti-paper sm:px-16 sm:py-24">
-          <div
-            aria-hidden
-            className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-ti-clay/30 blur-3xl"
-          />
-          <div className="relative">
-            <h2 className="mx-auto max-w-3xl text-3xl font-semibold leading-[1.1] tracking-[-0.02em] sm:text-5xl">
-              Готови ли сте да спестявате време и нерви?
-            </h2>
-            <p className="mx-auto mt-6 max-w-2xl text-lg text-ti-paper/80">
-              Присъединете се към агенциите и счетоводителите, които вече управляват фактурите си
-              автоматично. Тествайте 14 дни безплатно.
-            </p>
-            <Link
-              href="/login"
-              className="group mt-10 inline-flex items-center gap-2 rounded-xl bg-ti-paper px-8 py-4 text-lg font-semibold text-ti-teal-deep shadow-[0_2px_0_oklch(0.8_0.03_85)] transition-all hover:-translate-y-px hover:bg-white"
-            >
-              Започни 14-дневен безплатен тест
-              <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-            </Link>
-            <p className="mt-6 text-sm text-ti-paper/70">
-              14 дни безплатно &middot; Откажете се по всяко време &middot; После от 20€/мес
-            </p>
-          </div>
+    <section id="features" className="scroll-mt-20 px-5 py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl rounded-[32px] border border-ti-line bg-card px-6 py-12 md:px-14 md:py-16">
+        <ScrollReveal>
+          <h2 className="max-w-[24ch] text-3xl font-semibold leading-[1.12] tracking-[-0.015em] text-ti-ink sm:text-4xl">
+            Протоколи за всяка ситуация по маржовия метод
+          </h2>
+          <p className="mt-5 max-w-[56ch] text-lg leading-relaxed text-ti-soft">
+            Не е нужно да знаете наизуст къде какво отива. Избирате вида протокол, а Раздели А, Б и
+            В се подреждат по чл. 136–141 ЗДДС.
+          </p>
+        </ScrollReveal>
+
+        <div className="mt-10 grid gap-5 md:grid-cols-3">
+          {protocolTypes.map(([name, rate, desc], i) => (
+            <ScrollReveal key={name} delay={i * 0.08}>
+              <div className="h-full rounded-2xl border border-ti-line bg-ti-paper-2 p-6">
+                <p className="font-display text-xl font-semibold text-ti-ink">{name}</p>
+                <p className="mt-1 text-sm font-semibold text-ti-clay tnum">{rate}</p>
+                <p className="mt-3 text-[15px] leading-relaxed text-ti-soft">{desc}</p>
+              </div>
+            </ScrollReveal>
+          ))}
         </div>
-      </ScrollReveal>
+
+        <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-sm text-ti-soft">
+          <li className="flex items-center gap-2">
+            <Lock className="h-4 w-4" aria-hidden /> Криптирани данни в дата центрове в ЕС
+          </li>
+          <li className="flex items-center gap-2">
+            <Shield className="h-4 w-4" aria-hidden /> GDPR
+          </li>
+          <li className="flex items-center gap-2">
+            <Globe className="h-4 w-4" aria-hidden /> Фактури на чужди езици
+          </li>
+        </ul>
+      </div>
     </section>
   );
 }
@@ -1044,15 +979,12 @@ export function LandingPage() {
       <Navbar />
       <main>
         <HeroSection />
-        <StatsBar />
-        <ProblemSection />
-        <FeaturesSection />
         <HowItWorksSection />
-        <VideoSection />
-        <BeforeAfterSection />
+        <ForWhomSection />
+        <GainsSection />
         <PricingSection />
-        <FAQSection />
-        <CTASection />
+        <StartSection />
+        <InsideSection />
       </main>
       <Footer />
       <ChatBot />
